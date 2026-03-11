@@ -170,7 +170,7 @@ export const expressions = {
         date: (params = "") => {
             try {
 
-                const {from = "-7d", to = "now"} = parseKeyValueParams(params);
+                const { from = "-7d", to = "now" } = parseKeyValueParams(params);
 
                 const fromR = parseDate(from);
                 const toR = parseDate(to);
@@ -230,7 +230,12 @@ export const expressions = {
             const tz = formatTimezonePG(d.getTimezoneOffset());
 
             return `${formatTime(d)} ${tz}`;
-        }
+        },
+        month: () => faker.date.month(),
+
+        monthShort: () => faker.date.month({ abbreviated: true }),
+
+        monthNumber: () => String(faker.number.int({ min: 1, max: 12 })).padStart(2, "0"),
     },
 
     helper: {
