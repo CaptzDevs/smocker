@@ -239,6 +239,18 @@ export const expressions = {
     },
 
     helper: {
+        list: (params = "") => {
+
+            const [itemsRaw, optionsRaw] = params.split(";");
+
+            const items = itemsRaw.split(",");
+
+            const { count } = parseKeyValueParams(optionsRaw || "");
+
+            const size = count ? Number(count) : faker.number.int({ min: 1, max: items.length });
+
+            return faker.helpers.arrayElements(items, size);
+        },
         enum: (params = "") => {
             const options = parseParams(params);
             return faker.helpers.arrayElement(options);
